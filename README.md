@@ -59,6 +59,36 @@ flowchart TD
     G --> H[Access Risk Assessment]
 ```
 
+<br>
+
+## Execution Results
+
+The individual Microsoft Graph queries were tested independently before being consolidated into a reusable PowerShell script.
+
+The automated review successfully examined:
+
+| Review Area | Records |
+|---|---:|
+| User accounts | 7 |
+| Security groups | 2 |
+| Direct group memberships | 5 |
+| Directory role assignments | 2 |
+
+
+<br>
+
+![Automation Execution](screenshoots/11-Automation-Execution.png)
+
+
+All six CSV reports were exported and their record counts verified against the collected data.
+
+
+
+[PowerShell Script](Access-Review.ps1) · [CSV Reports](csv-reports/)
+
+
+<br>
+
 
 ## Execution and Validation
 
@@ -67,6 +97,8 @@ The Microsoft Graph queries were first tested individually to establish a baseli
 The script reproduced the findings across seven user accounts, two security groups, five direct group memberships and two Global Administrator assignments.
 
 All six CSV reports were exported and re-imported to verify record counts against the collected data.
+
+<br>
 
 ![Automation Execution](screenshoots/11-Automation-Execution.png)
 
