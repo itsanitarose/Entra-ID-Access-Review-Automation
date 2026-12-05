@@ -16,12 +16,14 @@ The tool performs six checks across Microsoft Entra ID:
 
 | Review Area | Purpose | Output |
 |---|---|---|
-| User Inventory | Account status, identity type and creation date | `Users.csv` |
-| Security Groups | Group purpose and configuration | `Groups.csv` |
-| Group Memberships | Access assignments and overlapping memberships | `Group-Memberships.csv` |
-| Privileged Access | Directory role assignments and privilege scope | `Directory-Roles.csv` |
-| Group Ownership | Missing owners and accountability gaps | `Group-Owners.csv` |
-| Sign-in Activity | Inactive accounts and missing sign-in records | `Sign-in-Activity.csv` |
+| User Inventory | Account status, identity type and creation date | [Users.csv](csv-reports/Users.csv) |
+| Security Groups | Group purpose and configuration | [Groups.csv](csv-reports/Groups.csv) |
+| Group Memberships | Direct memberships and overlapping access | [Group-Memberships.csv](csv-reports/Group-Memberships.csv) |
+| Privileged Access | Directory role assignments and privilege scope | [Directory-Roles.csv](csv-reports/Directory-Roles.csv) |
+| Group Ownership | Missing owners and accountability gaps | [Group-Owners.csv](csv-reports/Group-Owners.csv) |
+| Sign-in Activity | Potential stale accounts and missing sign-in records | [Sign-in-Activity.csv](csv-reports/Sign-in-Activity.csv) |
+
+All reports are sanitised copies of the actual automation output.
 
 <BR>
 
