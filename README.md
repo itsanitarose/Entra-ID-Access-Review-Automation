@@ -49,6 +49,10 @@ Existing Microsoft Entra ID lab configured for cloud identity administration and
 
 <br>
 
+*All CSV reports are sanitised copies of the actual automation output, with personal identifiers replaced and timestamps reduced to dates.*
+
+<br>
+
 ## Architecture
 
 ```mermaid
