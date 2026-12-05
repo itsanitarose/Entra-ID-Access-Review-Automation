@@ -8,6 +8,20 @@ A reusable, read-only PowerShell tool that connects to Microsoft Graph, collects
 
 **Technical Stack:** Microsoft Entra ID · Microsoft Graph API · Microsoft Graph PowerShell SDK · PowerShell 7
 
+<BR>
+
+## Lab Environment
+
+The access review was conducted in an existing Microsoft Entra ID lab previously configured for cloud identity administration and Conditional Access policy design.
+
+The environment consists of:
+
+- Five simulated employee accounts.
+- Two administrator accounts.
+- Two security groups: `Finance-Readers` and `HR-Admins`.
+
+The review examines existing identity and access assignments to identify potential excessive privileges, ownership gaps and inactive accounts, without modifying the directory.
+
 <br>
 
 ## Access Review Checks
