@@ -86,6 +86,18 @@ All six CSV reports were exported and their record counts verified against the c
 
 [PowerShell Script](Access-Review.ps1) · [CSV Reports](csv-reports/)
 
+<br>
+
+## Portal Validation
+
+Key findings were cross-checked against the Microsoft Entra admin portal.
+
+| Validation | Confirmed result | Evidence |
+|---|---|---|
+| Privileged access | Two active, direct and permanent Global Administrator assignments | [Role assignments](screenshoots/14-Privileged-Access-Validation.png) |
+| HR-Admins | No assigned owners | [Group ownership](screenshoots/12-HR-Group-Ownership-Validation.png) |
+| Finance-Readers | No assigned owners | [Group ownership](screenshoots/13-Finance-Group-Ownership-Validation.png) |
+
 
 <br>
 
@@ -102,6 +114,9 @@ All six CSV reports were exported and their record counts verified against the c
 We found two accounts with permanent Global Administrator privileges and two security groups without assigned owners. Five enabled accounts had no recorded successful sign-in, although none met the 90-day inactivity threshold.
 
 The main concerns are standing administrative privileges and gaps in group accountability. We recommend reviewing administrative access, introducing time-limited privileges where appropriate, assigning group owners and conducting quarterly access reviews.
+
+<br>
+
 
 <br>
 
