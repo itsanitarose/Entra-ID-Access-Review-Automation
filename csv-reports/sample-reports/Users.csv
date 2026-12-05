@@ -1,8 +1,0 @@
-"Id","DisplayName","UserPrincipalName","AccountEnabled","UserType","CreatedDateTimeUtc"
-"188fdad7-e4a5-4f0c-a6b4-c864c4cffdea","HR User 02","hr.user.02@example.invalid","True","Member","2026-11-25T00:00:00Z"
-"a7af09d0-43a6-491d-8d29-42f74bc24089","HR User 01","hr.user.01@example.invalid","True","Member","2026-11-25T00:00:00Z"
-"ace9eea5-f474-42da-b7b3-9e3e6652380c","Administrator 02","administrator.02@example.invalid","True","Member","2026-11-26T00:00:00Z"
-"fae8dee5-5372-47c6-a1f7-b53a59ce034b","Finance User 03","finance.user.03@example.invalid","True","Member","2026-11-25T00:00:00Z"
-"6bc50eed-e500-420a-98f4-18afbf518f1c","Finance User 02","finance.user.02@example.invalid","True","Member","2026-11-25T00:00:00Z"
-"3b8cc5be-2542-4ddb-92a6-0d297d26028c","Finance User 01","finance.user.01@example.invalid","True","Member","2026-11-25T00:00:00Z"
-"82970ecf-f793-4a64-b97f-236f56eb4ae6","Administrator 01","administrator.01@example.invalid","True","Member","2026-11-25T00:00:00Z"

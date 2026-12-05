@@ -1,6 +1,0 @@
-"GroupId","GroupName","MemberId","MemberName","MemberType","DirectGroupCount","MultipleGroups"
-"ca1a755b-847e-4fe0-ad25-d944ec1c4853","Finance-Readers","3b8cc5be-2542-4ddb-92a6-0d297d26028c","Finance User 01","#microsoft.graph.user","1","False"
-"ca1a755b-847e-4fe0-ad25-d944ec1c4853","Finance-Readers","6bc50eed-e500-420a-98f4-18afbf518f1c","Finance User 02","#microsoft.graph.user","1","False"
-"ca1a755b-847e-4fe0-ad25-d944ec1c4853","Finance-Readers","fae8dee5-5372-47c6-a1f7-b53a59ce034b","Finance User 03","#microsoft.graph.user","1","False"
-"9d6dc0cd-9701-40d8-87a5-6421b77dbd5f","HR-Admins","a7af09d0-43a6-491d-8d29-42f74bc24089","HR User 01","#microsoft.graph.user","1","False"
-"9d6dc0cd-9701-40d8-87a5-6421b77dbd5f","HR-Admins","188fdad7-e4a5-4f0c-a6b4-c864c4cffdea","HR User 02","#microsoft.graph.user","1","False"
