@@ -1,103 +1,10 @@
 # Microsoft Entra ID | Access Review Automation
 
-**PowerShell** and **Microsoft Graph automation** for identity and access review reporting in Microsoft Entra ID.
-
-A reusable, read-only PowerShell tool that connects to Microsoft Graph, collects identity data, flags potential access risks and generates six structured CSV reports.
+A reusable, read-only PowerShell and Microsoft Graph tool that collects identity data, flags potential access risks and exports six structured CSV reports.
 
 <br>
 
-**Technical Stack:** Microsoft Entra ID · Microsoft Graph API · Microsoft Graph PowerShell SDK · PowerShell 7
-
-<BR>
-
-## Lab Environment
-
-The access review was conducted in an existing Microsoft Entra ID lab previously configured for cloud identity administration and Conditional Access policy design.
-
-The environment consists of:
-
-- Five simulated employee accounts.
-- Two administrator accounts.
-- Two security groups: `Finance-Readers` and `HR-Admins`.
-
-The review examines existing identity and access assignments to identify potential excessive privileges, ownership gaps and inactive accounts, without modifying the directory.
-
-<br>
-
-## Access Review Checks
-
-The tool performs six checks across Microsoft Entra ID:
-
-| Review Area | Purpose | Output |
-|---|---|---|
-| User Inventory | Account status, identity type and creation date | [Users.csv](csv-reports/Users.csv) |
-| Security Groups | Group purpose and configuration | [Groups.csv](csv-reports/Groups.csv) |
-| Group Memberships | Direct memberships and overlapping access | [Group-Memberships.csv](csv-reports/Group-Memberships.csv) |
-| Privileged Access | Directory role assignments and privilege scope | [Directory-Roles.csv](csv-reports/Directory-Roles.csv) |
-| Group Ownership | Missing owners and accountability gaps | [Group-Owners.csv](csv-reports/Group-Owners.csv) |
-| Sign-in Activity | Potential stale accounts and missing sign-in records | [Sign-in-Activity.csv](csv-reports/Sign-in-Activity.csv) |
-
-All reports are sanitised copies of the actual automation output.
-
-<BR>
-
-## Architecture
-
-```mermaid
-flowchart TD
-    A[IAM Analyst] --> B[Access-Review.ps1]
-
-    subgraph P[PowerShell Environment]
-        B <--> C[Microsoft Graph SDK]
-    end
-
-    C <-->|Delegated authentication| D[Microsoft Identity Platform]
-    C <-->|Read requests and responses| E[Microsoft Graph API]
-    E <--> F[Microsoft Entra ID]
-
-    B --> G[CSV Reports]
-    G --> H[Access Risk Assessment]
-```
-
-<br>
-
-## Execution Results
-
-The individual Microsoft Graph queries were tested independently before being consolidated into a reusable PowerShell script.
-
-The automated review successfully examined:
-
-| Review Area | Records |
-|---|---:|
-| User accounts | 7 |
-| Security groups | 2 |
-| Direct group memberships | 5 |
-| Directory role assignments | 2 |
-
-
-<br>
-
-![Automation Execution](screenshoots/11-Automation-Execution.png)
-
-
-All six CSV reports were exported and their record counts verified against the collected data.
-
-
-
-[PowerShell Script](Access-Review.ps1) · [CSV Reports](csv-reports/)
-
-<br>
-
-## Portal Validation
-
-Key findings were cross-checked against the Microsoft Entra admin portal.
-
-| Validation | Confirmed result | Evidence |
-|---|---|---|
-| Privileged access | Two active, direct and permanent Global Administrator assignments | [Role assignments](screenshoots/14-Privileged-Access-Validation.png) |
-| HR-Admins | No assigned owners | [Group ownership](screenshoots/12-HR-Group-Ownership-Validation.png) |
-| Finance-Readers | No assigned owners | [Group ownership](screenshoots/13-Finance-Group-Ownership-Validation.png) |
-
+**Technical Stack:** Microsoft Entra ID · Microsoft Graph PowerShell SDK · PowerShell 7
 
 <br>
 
@@ -105,33 +12,133 @@ Key findings were cross-checked against the Microsoft Entra admin portal.
 
 | Severity | Finding | Why it matters | Recommended fix |
 |---|---|---|---|
-| **High** | Two permanent, tenant-wide Global Administrator assignments | If either account is compromised, the whole directory is exposed to admin changes. | Review why each assignment exists. Use narrower admin roles and time-limited privileges where possible, and preserve emergency access. |
-| **Medium** | Both security groups have no assigned owners | No designated group owner is accountable for membership or whether access is still needed. | Assign approved owners and run quarterly membership reviews. |
-| **Low** | Five enabled accounts have no recorded successful sign-in | Unused accounts can pile up and retain unnecessary access. | Confirm each account is still needed and recheck activity against the 90-day threshold. Don't label recently created test accounts as stale solely because they have no recorded successful sign-ins. |
+| High | Two permanent Global Administrator assignments | Compromise of either account could expose the entire directory. | Review the need for each assignment. Use narrower roles and time-limited privileges while preserving emergency access. |
+| Medium | Both security groups have no assigned owners | No designated group owner is accountable for membership reviews. | Assign approved owners and conduct quarterly reviews. |
+| Low | Five enabled accounts have no recorded successful sign-in | Unused accounts could retain unnecessary access. | Confirm continued need. Do not classify recently created test accounts as stale. |
 
-### Review Summary
+<br>
 
-We found two accounts with permanent Global Administrator privileges and two security groups without assigned owners. Five enabled accounts had no recorded successful sign-in, although none met the 90-day inactivity threshold.
+## Review Summary
+
+We found two accounts with permanent Global Administrator privileges and two security groups without assigned owners. Five enabled accounts had no recorded successful sign-in, but they were recently created test accounts.
 
 The main concerns are standing administrative privileges and gaps in group accountability. We recommend reviewing administrative access, introducing time-limited privileges where appropriate, assigning group owners and conducting quarterly access reviews.
 
 <br>
 
+## Lab Environment
+
+Existing Microsoft Entra ID lab configured for cloud identity administration and Conditional Access policy design.
+
+- Five simulated employee accounts
+- Two administrator accounts
+- Two security groups: `Finance-Readers` and `HR-Admins`
+
+<br>
+
+## Access Review Checks
+
+| Review Area | Output |
+|---|---|
+| User Inventory | [Users.csv](csv-reports/Users.csv) |
+| Security Groups | [Groups.csv](csv-reports/Groups.csv) |
+| Group Memberships | [Group-Memberships.csv](csv-reports/Group-Memberships.csv) |
+| Privileged Access | [Directory-Roles.csv](csv-reports/Directory-Roles.csv) |
+| Group Ownership | [Group-Owners.csv](csv-reports/Group-Owners.csv) |
+| Sign-in Activity | [Sign-in-Activity.csv](csv-reports/Sign-in-Activity.csv) |
+
+<br>
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[IAM Analyst] --> B
+    subgraph PS[PowerShell Environment]
+        B[Access-Review.ps1] <--> C[Microsoft Graph SDK]
+    end
+    C <-->|Delegated authentication| D[Microsoft Identity Platform]
+    C <-->|Read requests and responses| E[Microsoft Graph API]
+    E <--> F[Microsoft Entra ID]
+    B --> G[CSV Reports]
+    G --> H[Access Risk Assessment]
+```
 
 <br>
 
 ## Execution and Validation
 
-The Microsoft Graph queries were first tested individually to establish a baseline for the automated results.
+Successfully reviewed 7 users, 2 security groups, 5 direct memberships and 2 directory role assignments. All six CSV exports were verified.
 
-The script reproduced the findings across seven user accounts, two security groups, five direct group memberships and two Global Administrator assignments.
+![Execution Results](screenshoots/11-Automation-Execution.png)
 
-All six CSV reports were exported and re-imported to verify record counts against the collected data.
+Privileged access and group ownership findings were cross-checked in the Entra portal.
+
+[Role Assignments](screenshoots/14-Privileged-Access-Validation.png) · [HR Ownership](screenshoots/12-HR-Group-Ownership-Validation.png) · [Finance Ownership](screenshoots/13-Finance-Group-Ownership-Validation.png)
 
 <br>
 
-![Automation Execution](screenshoots/11-Automation-Execution.png)
+## Engineering Safeguards
 
-**Execution status:** Successful · Read-only · Export verified
+| Control | Purpose |
+|---|---|
+| Tenant validation | Prevent queries against the wrong directory. |
+| Delegated permission validation | Reject missing or unexpected Graph permissions. |
+| Session validation | Prevent reuse of an existing Graph connection. |
+| Identity confirmation | Require confirmation of the signed-in account before data collection. |
+| Object ID matching | Avoid incorrect identity matching caused by duplicate display names. |
+| Error handling | Prevent failed queries from producing misleading review results. |
+| Configurable inactivity threshold | Support different organisational access review requirements. |
 
-[View PowerShell Script](Access-Review.ps1)
+The script correctly stopped execution when an existing Graph connection was detected.
+
+[Session safeguard test](screenshoots/10-Existing-Session-Safeguard.png)
+
+<br>
+
+## Microsoft Graph Permissions
+
+The script uses delegated authentication with the following read permissions:
+
+| Permission | Purpose |
+|---|---|
+| `User.Read.All` | Read user account information |
+| `GroupMember.Read.All` | Read groups, memberships and owners |
+| `RoleManagement.Read.Directory` | Read directory role definitions and assignments |
+| `AuditLog.Read.All` | Retrieve sign-in activity |
+
+Access remains subject to the signed-in identity's authorisation.
+
+<br>
+
+## Quick Start
+
+Requires PowerShell 7, Microsoft Graph PowerShell SDK and an authorised Entra ID account. Sign-in activity requires Entra ID P1 or P2.
+
+<br>
+
+Disconnect any existing Graph connection before running:
+
+```powershell
+.\Access-Review.ps1
+```
+
+**Default inactivity threshold:** 90 days, configurable using `-InactivityDays`.
+
+<br>
+
+## Limitations
+
+The review does not verify who is responsible for each account, access inherited through other groups, permissions within applications or resources, hidden group memberships, or roles users are eligible to activate through PIM.
+
+Microsoft Graph v1.0 may also leave out some application identities when reporting group members and owners.
+
+<br>
+
+## Reflections
+
+The most valuable part for me was building the automation step by step. Testing each query helped me see how PowerShell, the Microsoft Graph SDK, the API and my signed-in identity work together.
+
+I also realised how much technical distinctions matter: delegated permissions versus directory roles, group membership versus actual resource access, and missing data versus a failed query.
+
+From an engineering point of view, getting these details right matters. If I build a misunderstanding into the script, that same mistake will be repeated every single time it runs. The reliability of the results depends on how well I understand what I am asking the system to do.
