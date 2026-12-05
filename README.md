@@ -89,6 +89,21 @@ All six CSV reports were exported and their record counts verified against the c
 
 <br>
 
+## Findings and Recommendations
+
+| Severity | Finding | Why it matters | Recommended fix |
+|---|---|---|---|
+| **High** | Two permanent, tenant-wide Global Administrator assignments | If either account is compromised, the whole directory is exposed to admin changes. | Review why each assignment exists. Use narrower admin roles and time-limited privileges where possible, and preserve emergency access. |
+| **Medium** | Both security groups have no assigned owners | No designated group owner is accountable for membership or whether access is still needed. | Assign approved owners and run quarterly membership reviews. |
+| **Low** | Five enabled accounts have no recorded successful sign-in | Unused accounts can pile up and retain unnecessary access. | Confirm each account is still needed and recheck activity against the 90-day threshold. Don't label recently created test accounts as stale solely because they have no recorded successful sign-ins. |
+
+### Review Summary
+
+We found two accounts with permanent Global Administrator privileges and two security groups without assigned owners. Five enabled accounts had no recorded successful sign-in, although none met the 90-day inactivity threshold.
+
+The main concerns are standing administrative privileges and gaps in group accountability. We recommend reviewing administrative access, introducing time-limited privileges where appropriate, assigning group owners and conducting quarterly access reviews.
+
+<br>
 
 ## Execution and Validation
 
