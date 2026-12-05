@@ -28,7 +28,7 @@ The main concerns are standing administrative privileges and gaps in group accou
 
 ## Lab Environment
 
-Existing Microsoft Entra ID lab configured for cloud identity administration and Conditional Access policy design.
+Existing Microsoft Entra ID lab previously configured for cloud identity administration and [Conditional Access policy design](https://github.com/itsanitarose/Entra-ID-Conditional-Access).
 
 - Five simulated employee accounts
 - Two administrator accounts
