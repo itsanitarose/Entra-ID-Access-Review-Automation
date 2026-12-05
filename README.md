@@ -1,8 +1,9 @@
 # Microsoft Entra ID | Access Review Automation
 
-Read-only access review reporting using **PowerShell** and the **Microsoft Graph SDK**.
+**PowerShell** and **Microsoft Graph automation** for identity and access reviews in Microsoft Entra ID.
 
-Designed to automate identity data collection, identify potential access risks and support access governance decisions.
+The project aims to build a reusable, read-only PowerShell tool that connects to Microsoft Graph, collects identity data, flags potential access risks and generates CSV reports.
+
 
 <BR>
 
@@ -10,9 +11,9 @@ Designed to automate identity data collection, identify potential access risks a
 
 <br>
 
-## What This Is
+## Access Review Checks
 
-The access review is structured around six checks:
+The tool performs six checks across Microsoft Entra ID:
 
 | Review Area | Purpose | Output |
 |---|---|---|
