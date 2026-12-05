@@ -1,13 +1,12 @@
 # Microsoft Entra ID | Access Review Automation
 
-**PowerShell** and **Microsoft Graph automation** for identity and access reviews in Microsoft Entra ID.
+**PowerShell** and **Microsoft Graph automation** for identity and access review reporting in Microsoft Entra ID.
 
-The project aims to build a reusable, read-only PowerShell tool that connects to Microsoft Graph, collects identity data, flags potential access risks and generates CSV reports.
+A reusable, read-only PowerShell tool that connects to Microsoft Graph, collects identity data, flags potential access risks and generates six structured CSV reports.
 
+<br>
 
-<BR>
-
-**Technical Stack:** Microsoft Entra ID · Microsoft Graph API · Microsoft Graph SDK · PowerShell 7
+**Technical Stack:** Microsoft Entra ID · Microsoft Graph API · Microsoft Graph PowerShell SDK · PowerShell 7
 
 <br>
 
