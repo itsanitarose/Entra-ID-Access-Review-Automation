@@ -45,6 +45,17 @@ flowchart TD
     G --> H[Access Risk Assessment]
 ```
 
-The script retrieves identity data through Microsoft Graph,
-processes it locally and exports structured reports for review.
-```
+
+## Execution and Validation
+
+The Microsoft Graph queries were first tested individually to establish a baseline for the automated results.
+
+The script reproduced the findings across seven user accounts, two security groups, five direct group memberships and two Global Administrator assignments.
+
+All six CSV reports were exported and re-imported to verify record counts against the collected data.
+
+![Automation Execution](screenshoots/11-Automation-Execution.png)
+
+**Execution status:** Successful · Read-only · Export verified
+
+[View PowerShell Script](Access-Review.ps1)
